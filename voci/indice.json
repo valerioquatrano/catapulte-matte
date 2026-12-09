@@ -1,0 +1,47 @@
+{
+ "narratrice": {
+  "Scegli gli elastici, poi premi il rosso!": "e-narratrice-t1.mp3",
+  "Alza o abbassa il braccio, poi lancia!": "e-narratrice-t5.mp3",
+  "Adesso cambia il peso, poi lancia!": "e-narratrice-t9.mp3",
+  "Ora scegli tutto tu. Mira bene!": "e-narratrice-t11.mp3",
+  "Questo adesso è chiuso col lucchetto.": "e-narratrice-lucchetto.mp3",
+  "Troppo corto! Aggiungi un elastico.": "e-narratrice-corto.mp3",
+  "Troppo lontano! Togli un elastico.": "e-narratrice-lungo.mp3",
+  "Hai sbattuto! Alza o abbassa il braccio.": "e-narratrice-muro.mp3",
+  "Mancato! Alza o abbassa il braccio.": "e-narratrice-angolo.mp3",
+  "Troppo pesante, cade vicino. Cambia peso!": "e-narratrice-vicino.mp3",
+  "Troppo leggero, vola lontano. Cambia peso!": "e-narratrice-lontano.mp3",
+  "La pietra si spacca solo col sasso!": "e-narratrice-duro.mp3",
+  "Mancato! Cambia una cosa e riprova.": "e-narratrice-mira.mp3",
+  "Colpi finiti. Riproviamo insieme!": "e-narratrice-finiti.mp3",
+  "Pochi elastici, poca forza: va vicino.": "e-narratrice-vf1.mp3",
+  "Due elastici: più forza, più lontano!": "e-narratrice-vf2.mp3",
+  "Tre elastici: tanta forza, lontanissimo!": "e-narratrice-vf3.mp3",
+  "Tiro basso: sei passato sotto il tetto!": "e-narratrice-va25.mp3",
+  "Angolo di mezzo: così va più lontano!": "e-narratrice-va45.mp3",
+  "Tiro alto: hai scavalcato il muro!": "e-narratrice-va60.mp3",
+  "Leggero: vola lontano, ma spinge poco.": "e-narratrice-vp0.mp3",
+  "Il cocomero pesa il giusto. Che botta!": "e-narratrice-vp1.mp3",
+  "Il sasso pesa tanto: spacca tutto!": "e-narratrice-vp2.mp3",
+  "Colpiti tutti! Sei un campione!": "e-narratrice-vinto.mp3",
+  "Hai vinto tutto! Chiama l’insegnante!": "e-narratrice-fine.mp3"
+ },
+ "cuoco": {
+  "Non mi prendi, pasticcione!": "e-cuoco-a.mp3",
+  "La mia zuppa! Aiuto!": "e-cuoco-b.mp3",
+  "Volo come una frittata!": "e-cuoco-c.mp3",
+  "Mamma mia, che botta!": "e-cuoco-d.mp3"
+ },
+ "cava": {
+  "Mancato, pivello!": "e-cava-a.mp3",
+  "Adesso tiro io!": "e-cava-b.mp3",
+  "Ahi, che botta in testa!": "e-cava-c.mp3",
+  "Aiuto, casco di sotto!": "e-cava-d.mp3"
+ },
+ "neve": {
+  "Non ci arrivi, lumaca!": "e-neve-a.mp3",
+  "Il mio castello di ghiaccio!": "e-neve-b.mp3",
+  "Brr, che bagno gelato!": "e-neve-c.mp3",
+  "Palla di neve in arrivo!": "e-neve-d.mp3"
+ }
+}

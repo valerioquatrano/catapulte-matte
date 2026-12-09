@@ -1,0 +1,20 @@
+{
+ "personaggi": {
+  "narratrice": {
+   "tipo": "umano",
+   "effetto": "nessuno"
+  },
+  "cuoco": {
+   "tipo": "umano",
+   "effetto": "nessuno"
+  },
+  "cava": {
+   "tipo": "umano",
+   "effetto": "nessuno"
+  },
+  "neve": {
+   "tipo": "umano",
+   "effetto": "nessuno"
+  }
+ }
+}
