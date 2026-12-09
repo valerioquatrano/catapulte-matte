@@ -102,7 +102,7 @@ function carica(i){liv=i;const l=L[i];schermo='gioco';
 
 /* ---------- fondo e terreno, stile Worms 2 (skill stile-worms2): isole a pezzi nel mare, crosta chiara, terra a chiazze, cielo scuro ---------- */
 const caso0=seme=>()=>(seme=(seme*16807)%2147483647)/2147483647;
-const mondoC=document.createElement('canvas');mondoC.width=640;mondoC.height=360;
+const mondoC=document.createElement('canvas');mondoC.width=W;mondoC.height=H;
 function disegnaFondo(){x=fondo.getContext('2d');const M=MONDI[S.l.m],m=S.l.m,r=caso0(97+m*13);
  const g=x.createLinearGradient(0,0,0,800);g.addColorStop(0,M.cielo[0]);g.addColorStop(1,M.cielo[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
  if(m==2)for(let i=0;i<110;i++){const R=r()<.1?7:4;x.fillStyle='rgba(255,255,255,.7)';x.fillRect(r()*W,r()*520,R,R);}
@@ -277,8 +277,8 @@ function fumettoDis(){if(!fumetto||ora>fumetto.fino)return;const f=fumetto,p=f.t
 
 function disegnaGioco(){const M=MONDI[S.l.m],m=S.l.m,tipo=M.nome;
  const sx=S.scossa>0?(Math.random()-.5)*28*S.scossa:0,sy=S.scossa>0?(Math.random()-.5)*28*S.scossa:0;
- /* 1) il mondo a metà misura: ingrandito senza sfumare diventa pixel dipinto */
- x=mondoC.getContext('2d');x.setTransform(.4,0,0,.4,sx*.4,sy*.4);
+ /* 1) il mondo a misura piena, nitido (utente 9/12/2026: niente grana) */
+ x=mondoC.getContext('2d');x.setTransform(1,0,0,1,sx,sy);
  x.drawImage(fondo,0,0);
  for(let i=0;i<34;i++){const X=(i*211+ora*(18+i%5*7))%1700-50,Y=(i*97+ora*(m==2?46:12)+Math.sin(ora+i)*22)%700;x.save();x.translate(X,Y);x.rotate(ora*(i%2?1:-1)+i);box(-6,-4,m==2?9:14,m==2?9:7,3,m==0?'#9dbb55':m==1?'#ff9a3c':'#fff',0);x.restore();}
  x.drawImage(suoloC,0,0);
@@ -297,7 +297,7 @@ function disegnaGioco(){const M=MONDI[S.l.m],m=S.l.m,tipo=M.nome;
  mare(M);
  if(S.boom&&ora-S.boom.t<.8){const k=Math.min(1,(ora-S.boom.t)*7);stella(S.boom.x,S.boom.y,75*k,'#ffe14d');stella(S.boom.x,S.boom.y,44*k,'#ff8a1f');}
  /* 2) sopra, a misura piena e nitido: numeri, etichette, aiuti, bottoni */
- x=x0;x.imageSmoothingEnabled=false;x.drawImage(mondoC,0,0,W,H);x.imageSmoothingEnabled=true;
+ x=x0;x.drawImage(mondoC,0,0);
  x.save();x.translate(sx,sy);
  const ult=S.bandiere.length?Math.round((S.bandiere[S.bandiere.length-1]-LX)/UNITA):-1;
  for(let i=0;i<=14;i++){const X=LX+i*UNITA;box(X-20,732,40,34,8,i==ult?'#ffd400':'#fff8d8',3);txt(String(i),X,750,22,INK,0);}
