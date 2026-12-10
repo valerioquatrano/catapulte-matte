@@ -325,7 +325,7 @@ function disegnaGioco(){const M=MONDI[S.l.m],m=S.l.m,tipo=M.nome;
    if(k=='f')iconaElastici(1440,190,u.f,2);else if(k=='a')iconaAngolo(1440,190,u.a,1.7);else proiettile(1440,190,u.p,2.2);}
  x.restore();
  comandi();alto();barre();
- if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv%4==3)spiega((liv-3)/4);else carica(liv+1);},'avanti');}
+ if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv==11)try{localStorage.setItem('catapulta-finita','1')}catch(e){};if(liv%4==3)spiega((liv-3)/4);else carica(liv+1);},'avanti');}
  fumettoDis();}
 /* mare a tre strati con la cresta chiara */
 function mare(M){M.acqua.forEach((col,i)=>{const y=786+i*12,f=Math.sin(ora*(1.2+i*.35)+i*2)*30;x.beginPath();x.moveTo(-80,H+20);x.lineTo(-80+f,y);for(let X=-80;X<W+80;X+=64)x.quadraticCurveTo(X+32+f,y-24,X+64+f,y);x.lineTo(W+80,H+20);x.closePath();x.fillStyle=col;x.fill();x.lineWidth=7;x.strokeStyle=M.cresta;x.stroke();});}
