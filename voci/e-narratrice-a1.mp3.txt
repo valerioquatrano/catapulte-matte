@@ -1,0 +1,1 @@
+Come funziona l’angolo. L’angolo dà la direzione: dice quanto in su parte il tiro.

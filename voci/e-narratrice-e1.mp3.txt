@@ -1,0 +1,1 @@
+Come funziona l’elastico. Forza elastica: quando tiri un elastico, lui vuole tornare corto e ti tira indietro.

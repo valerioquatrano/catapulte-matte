@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catapulte matte</title>
+<html lang="it"><head><meta charset="utf-8"><script src="/giochi-junior/ej.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catapulte matte</title>
 <style>html,body{margin:0;padding:0;height:100%;background:#16202c;overflow:hidden}
 canvas{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:pointer;touch-action:none}</style></head><body>
 <canvas id="c" width="1600" height="900"></canvas>
@@ -36,7 +36,16 @@ narratrice:{
  vp1:'Il cocomero pesa il giusto. Che botta!',
  vp2:'Il sasso pesa tanto: spacca tutto!',
  vinto:'Colpiti tutti! Sei un campione!',
- fine:'Hai vinto tutto! Chiama l’insegnante!'},
+ fine:'Hai vinto tutto! Chiama l’insegnante!',
+ e1:'Come funziona l’elastico. Forza elastica: quando tiri un elastico, lui vuole tornare corto e ti tira indietro.',
+ e2:'Energia che aspetta. Tirandolo fai fatica: dai energia all’elastico, che la tiene da parte. Quando lo lasci, fa scattare il braccio.',
+ e3:'Più elastici, più lontano. Più elastici insieme hanno più energia. Il marshmallow parte veloce e va lontano.',
+ a1:'Come funziona l’angolo. L’angolo dà la direzione: dice quanto in su parte il tiro.',
+ a2:'La gravità tira giù. La Terra tira tutto verso il basso: per questo il tiro fa una curva e poi cade.',
+ a3:'Alto, basso, di mezzo. Tiro alto: scavalchi il muro. Tiro basso: passi sotto il tetto. Quello di mezzo arriva più lontano.',
+ p1:'Come funziona il peso. Stessa spinta: la cosa leggera parte veloce, quella pesante parte piano.',
+ p2:'Il sasso va vicino. Più una cosa è pesante, più è difficile muoverla. Per questo il sasso cade vicino.',
+ p3:'Il sasso picchia forte. Una cosa pesante è anche difficile da fermare: quando arriva spinge forte e spacca la pietra.'},
 cuoco:{a:'Non mi prendi, pasticcione!',b:'La mia zuppa! Aiuto!',c:'Volo come una frittata!',d:'Mamma mia, che botta!'},
 cava:{a:'Mancato, pivello!',b:'Adesso tiro io!',c:'Ahi, che botta in testa!',d:'Aiuto, casco di sotto!'},
 neve:{a:'Non ci arrivi, lumaca!',b:'Il mio castello di ghiaccio!',c:'Brr, che bagno gelato!',d:'Palla di neve in arrivo!'}};
@@ -184,8 +193,9 @@ function catapulta(X,Y,dir,col,n,gradi){x.save();x.translate(X,Y);x.scale(dir,1)
  trave([-85,-34],[95,-34],26,'#b9773c');trave([20,-34],[42,-140],20,'#b9773c');trave([80,-34],[44,-140],20,'#b9773c');
  const pern=[-5,-62],r=gradi*Math.PI/180,L2=150,e=[pern[0]+Math.cos(r)*L2,pern[1]-Math.sin(r)*L2];
  trave(pern,e,18,'#d29552');ell(e[0],e[1],34,22,col,5,-r);
- for(let i=0;i<n;i++)trave([-72+i*9,-40],[pern[0]+(e[0]-pern[0])*(.62+i*.06),pern[1]+(e[1]-pern[1])*(.62+i*.06)],6,['#ff5d6c','#ffcc00','#4fd1ff'][i]);
- trave([30,-140],[58,-140],16,'#8a5a30');ruota(-55,-18,34);ruota(65,-18,34);x.restore();}
+ trave([30,-140],[58,-140],16,'#8a5a30');
+ for(let i=0;i<n;i++){const k=.46-i*.05;trave([33+i*11,-143],[pern[0]+(e[0]-pern[0])*k,pern[1]+(e[1]-pern[1])*k],7,['#ff5d6c','#ffcc00','#4fd1ff'][i]);}
+ruota(-55,-18,34);ruota(65,-18,34);x.restore();}
 
 /* ---------- fisica del tiro ---------- */
 const V=(f,p)=>FORZA[f]*PESO[p];
@@ -241,7 +251,7 @@ function aggiorna(dt){
  if(S.perso&&ora>S.perso+3.2)carica(liv);
  if(S.vinto){if(!S.eagle&&ora>S.vinto+1.1){S.eagle=1;suono('aquila');}
    if(!S.spiegato&&ora>S.vinto+3){S.spiegato=1;const l=S.l.libero,u=S.ultimo;S.replay=ora;setTimeout(()=>suono('scatto'),600);di('narratrice',l.includes('p')&&(l=='p'||u.p==2)?'vp'+u.p:l.includes('a')&&(l=='a'||u.a!=45)?'va'+u.a:'vf'+u.f);}}}
-function vittoria(){S.vinto=ora;S.occhiali=ora;di('narratrice',liv==L.length-1?'fine':'vinto');suono('coro1');suono('occhiali');setTimeout(()=>suono('vittoria1',.7),500);S.migliore=true;}
+function vittoria(){S.vinto=ora;S.occhiali=ora;di('narratrice','vinto');suono('coro1');suono('occhiali');setTimeout(()=>suono('vittoria1',.7),500);S.migliore=true;}
 
 /* ---------- interfaccia ---------- */
 function bottone(X,Y,w,h,fn,id){hit.push({x:X,y:Y,w,h,fn,id});}
@@ -315,7 +325,7 @@ function disegnaGioco(){const M=MONDI[S.l.m],m=S.l.m,tipo=M.nome;
    if(k=='f')iconaElastici(1440,190,u.f,2);else if(k=='a')iconaAngolo(1440,190,u.a,1.7);else proiettile(1440,190,u.p,2.2);}
  x.restore();
  comandi();alto();barre();
- if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv<L.length-1)carica(liv+1);else schermo='titolo';},'avanti');}
+ if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv%4==3)spiega((liv-3)/4);else carica(liv+1);},'avanti');}
  fumettoDis();}
 /* mare a tre strati con la cresta chiara */
 function mare(M){M.acqua.forEach((col,i)=>{const y=786+i*12,f=Math.sin(ora*(1.2+i*.35)+i*2)*30;x.beginPath();x.moveTo(-80,H+20);x.lineTo(-80+f,y);for(let X=-80;X<W+80;X+=64)x.quadraticCurveTo(X+32+f,y-24,X+64+f,y);x.lineTo(W+80,H+20);x.closePath();x.fillStyle=col;x.fill();x.lineWidth=7;x.strokeStyle=M.cresta;x.stroke();});}
@@ -333,16 +343,18 @@ function titolo(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e1
  audio(1500,22);}
 
 let prima=null,fermo=false,ritmo=0;
+const ctxPulito=()=>{x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;};
 function ciclo(t){if(fermo)return;const dt=Math.min(.033,prima?(t-prima)/1000:0)*vel;prima=t;ora+=dt;hit=[];x=x0;
- if(schermo=='titolo')titolo();else{if(S.scossa>0)S.scossa=Math.max(0,S.scossa-dt);aggiorna(dt);if(schermo=='gioco')disegnaGioco();}
+ if(schermo=='titolo')titolo();else if(schermo=='spiega'){ctxPulito();disegnaSpiega();}else{if(S.scossa>0)S.scossa=Math.max(0,S.scossa-dt);aggiorna(dt);if(schermo=='gioco')disegnaGioco();}
  ritmo=requestAnimationFrame(ciclo);}
-document.addEventListener('visibilitychange',()=>{fermo=document.hidden;if(fermo){cancelAnimationFrame(ritmo);if(musica)musica.pause();if(voce)voce.pause();}else{prima=null;if(partito)avviaMusica();ciclo(performance.now());}});
+document.addEventListener('visibilitychange',()=>{fermo=document.hidden;if(fermo){cancelAnimationFrame(ritmo);if(musica)musica.pause();if(voce)voce.pause();}else{prima=null;if(partito)avviaMusica();if(schermo=='spiega'&&!SP.fine)passoSpiega(SP.i);ciclo(performance.now());}});
 c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect(),X=(e.clientX-r.left)*W/r.width,Y=(e.clientY-r.top)*H/r.height;ultimoClic=ora;
  for(let i=hit.length-1;i>=0;i--){const h=hit[i];if(X>=h.x&&X<=h.x+h.w&&Y>=h.y&&Y<=h.y+h.h){h.fn();return;}}});
 addEventListener('keydown',e=>{if(e.code=='Space'&&schermo=='gioco'){e.preventDefault();lancia();}});
 /* per le prove: bottoni in coordinate dello schermo, salto ai livelli, simulazione di un tiro */
 window.__pc={get hit(){const r=c.getBoundingClientRect(),k=r.width/W;return hit.filter(h=>h.id!='casa').map(h=>({x:r.left+h.x*k,y:r.top+h.y*k,w:h.w*k,h:h.h*k,id:h.id}));},
- carica,set vel(v){vel=v;},get stato(){return{schermo,liv,S};},livelli:L.length,
+ carica,spiega(k){partito=true;spiega(k);},set vel(v){vel=v;},get stato(){return{schermo,liv,S};},livelli:L.length,
  tira(f,a,p){S.f=f;S.a=a;S.p=p;lancia();for(let i=0;i<600&&(S.proj||S.blocchi.some(b=>b.vy));i++){ora+=1/60;aggiorna(1/60);}for(let i=0;i<90;i++){ora+=1/60;const r=S.risolvi;S.risolvi=0;aggiorna(1/60);S.risolvi=r;}return{vivi:S.nemici.filter(n=>n.vivo).length,errore:S.errore,x:S.ultimo&&S.ultimo.punti.at(-1)[0]};}};
 ritmo=requestAnimationFrame(ciclo);
-</script></body></html>
+</script>
+<script src="spiegazioni.js"></script></body></html>

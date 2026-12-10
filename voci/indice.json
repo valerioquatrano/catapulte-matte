@@ -24,7 +24,16 @@
   "Il cocomero pesa il giusto. Che botta!": "e-narratrice-vp1.mp3",
   "Il sasso pesa tanto: spacca tutto!": "e-narratrice-vp2.mp3",
   "Colpiti tutti! Sei un campione!": "e-narratrice-vinto.mp3",
-  "Hai vinto tutto! Chiama l’insegnante!": "e-narratrice-fine.mp3"
+  "Hai vinto tutto! Chiama l’insegnante!": "e-narratrice-fine.mp3",
+  "Come funziona l’elastico. Forza elastica: quando tiri un elastico, lui vuole tornare corto e ti tira indietro.": "e-narratrice-e1.mp3",
+  "Energia che aspetta. Tirandolo fai fatica: dai energia all’elastico, che la tiene da parte. Quando lo lasci, fa scattare il braccio.": "e-narratrice-e2.mp3",
+  "Più elastici, più lontano. Più elastici insieme hanno più energia. Il marshmallow parte veloce e va lontano.": "e-narratrice-e3.mp3",
+  "Come funziona l’angolo. L’angolo dà la direzione: dice quanto in su parte il tiro.": "e-narratrice-a1.mp3",
+  "La gravità tira giù. La Terra tira tutto verso il basso: per questo il tiro fa una curva e poi cade.": "e-narratrice-a2.mp3",
+  "Alto, basso, di mezzo. Tiro alto: scavalchi il muro. Tiro basso: passi sotto il tetto. Quello di mezzo arriva più lontano.": "e-narratrice-a3.mp3",
+  "Come funziona il peso. Stessa spinta: la cosa leggera parte veloce, quella pesante parte piano.": "e-narratrice-p1.mp3",
+  "Il sasso va vicino. Più una cosa è pesante, più è difficile muoverla. Per questo il sasso cade vicino.": "e-narratrice-p2.mp3",
+  "Il sasso picchia forte. Una cosa pesante è anche difficile da fermare: quando arriva spinge forte e spacca la pietra.": "e-narratrice-p3.mp3"
  },
  "cuoco": {
   "Non mi prendi, pasticcione!": "e-cuoco-a.mp3",
