@@ -101,7 +101,8 @@ const LX=300,LY=440,UNITA=88;
 const fondo=nuovoCanvas(),suoloC=nuovoCanvas(),sil=nuovoCanvas();
 const nomi={cuoco:['Gino','Pina','Beppe'],cava:['Ugo','Pio','Ada'],neve:['Lulù','Toni','Bea']};
 
-function carica(i){liv=i;const l=L[i];schermo='gioco';
+function salvato(){try{return Math.max(0,Math.min(L.length-1,+localStorage.getItem('catapulta-liv')||0))}catch(e){return 0}}
+function carica(i){liv=i;const l=L[i];schermo='gioco';try{localStorage.setItem('catapulta-liv',i)}catch(e){}
  S={l,f:l.f,a:l.a,p:l.p,colpi:l.colpi,
   blocchi:l.blocchi.map(b=>({x:b[0],y:b[1],w:b[2],h:b[3],m:b[4],hp:HP[b[4]],vy:0})),
   nemici:l.nemici.map((n,k)=>({x:n[0],y:n[1],vy:0,k,vivo:true,ko:0,vx:0,rot:0})),
@@ -253,7 +254,7 @@ function aggiorna(dt){
  if(S.perso&&ora>S.perso+3.2)carica(liv);
  if(S.vinto){if(!S.eagle&&ora>S.vinto+1.1){S.eagle=1;suono('aquila');}
    if(!S.spiegato&&ora>S.vinto+3){S.spiegato=1;const l=S.l.libero,u=S.ultimo;S.replay=ora;setTimeout(()=>suono('scatto'),600);di('narratrice',l.includes('p')&&(l=='p'||u.p==2)?'vp'+u.p:l.includes('a')&&(l=='a'||u.a!=45)?'va'+u.a:'vf'+u.f);}}}
-function vittoria(){S.vinto=ora;S.occhiali=ora;di('narratrice','vinto');suono('coro1');suono('occhiali');setTimeout(()=>suono('vittoria1',.7),500);S.migliore=true;}
+function vittoria(){if(liv%4!=3)try{localStorage.setItem('catapulta-liv',liv+1)}catch(e){}S.vinto=ora;S.occhiali=ora;di('narratrice','vinto');suono('coro1');suono('occhiali');setTimeout(()=>suono('vittoria1',.7),500);S.migliore=true;}
 
 /* ---------- interfaccia ---------- */
 function bottone(X,Y,w,h,fn,id){hit.push({x:X,y:Y,w,h,fn,id});}
@@ -327,7 +328,7 @@ function disegnaGioco(){const M=MONDI[S.l.m],m=S.l.m,tipo=M.nome;
    if(k=='f')iconaElastici(1440,190,u.f,2);else if(k=='a')iconaAngolo(1440,190,u.a,1.7);else proiettile(1440,190,u.p,2.2);}
  x.restore();
  comandi();alto();barre();
- if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv==11)try{localStorage.setItem('catapulta-finita','1')}catch(e){};if(liv%4==3)spiega((liv-3)/4);else carica(liv+1);},'avanti');}
+ if(S.vinto&&ora>S.vinto+4.2){x.save();alone(true,true);box(1330,500,236,118,40,'#37c04a',8);x.restore();P([[1410,528],[1500,559],[1410,590]]);fs('#fff',6);bottone(1330,500,236,118,()=>{if(liv==11)try{localStorage.setItem('catapulta-finita','1');localStorage.removeItem('catapulta-liv')}catch(e){};if(liv%4==3)spiega((liv-3)/4);else carica(liv+1);},'avanti');}
  fumettoDis();}
 /* mare a tre strati con la cresta chiara */
 function mare(M){M.acqua.forEach((col,i)=>{const y=786+i*12,f=Math.sin(ora*(1.2+i*.35)+i*2)*30;x.beginPath();x.moveTo(-80,H+20);x.lineTo(-80+f,y);for(let X=-80;X<W+80;X+=64)x.quadraticCurveTo(X+32+f,y-24,X+64+f,y);x.lineTo(W+80,H+20);x.closePath();x.fillStyle=col;x.fill();x.lineWidth=7;x.strokeStyle=M.cresta;x.stroke();});}
@@ -338,10 +339,10 @@ function titolo(){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e1
  txt('CATAPULTE',800,150,130,'#ffc300',24);txt('MATTE',800,285,130,'#ff5d6c',24);
  onda(798,'#2f8fe0',Math.sin(ora*1.4)*22);onda(820,'#1c63b0',-Math.sin(ora*1.7)*22);
  /* tre bottoni grandi, una lezione ciascuno */
- [[0,250],[4,660],[8,1070]].forEach(([i,X],k)=>{const M=MONDI[k];x.save();alone(k==0,ora-ultimoClic>20);box(X,420,280,300,40,M.cielo[1],9);x.restore();box(X+9,640,262,71,26,M.erba,0);
+ [[0,250],[4,660],[8,1070]].forEach(([i,X],k)=>{const M=MONDI[k];x.save();alone(k==salvato()>>2,ora-ultimoClic>20);box(X,420,280,300,40,M.cielo[1],9);x.restore();box(X+9,640,262,71,26,M.erba,0);
   omino(X+82,660,M.nome,'ride',0,1);
   if(k==0)iconaElastici(X+200,520,3,1.5);else if(k==1)iconaAngolo(X+195,520,60,1.4);else{proiettile(X+200,525,2,1.8);}
-  txt(String(k+1),X+200,672,60,'#fff',11);bottone(X,420,280,300,()=>{partito=true;avviaMusica();carica(i);},'lezione'+k);});
+  txt(String(k+1),X+200,672,60,'#fff',11);bottone(X,420,280,300,()=>{partito=true;avviaMusica();const s=salvato();carica(s>>2==k?Math.max(s,i):i);},'lezione'+k);});
  audio(1500,22);}
 
 /* ---------- premiazione: Einstein si fa lanciare dalla catapulta e dà il badge (Valerio 12/12/2026) ---------- */
